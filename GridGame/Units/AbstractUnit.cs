@@ -6,7 +6,6 @@ using GridGame.TextureLoading;
 using GridGame.TextureLoading.TextureEnums;
 using GridGame.Tiles.Terrain;
 using GridGame.Units.UnitComponents;
-using GridGame.Virus.BaseVirus;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -24,7 +23,6 @@ namespace GridGame.Units {
 
         public Transform transform;
         public Movement movement;
-        public VirusController virusController;
         public Builder builder;
 
         public Vector2 origin;
@@ -32,7 +30,6 @@ namespace GridGame.Units {
 
         public void SetTexture(ContentLoader Content) {
             texture = Content.GetTexture(TextureNames.BLANK_RECTANGLE);
-            infectedTexture = Content.GetTexture(TextureNames.INFECTED_RECTANGLE);
             Texture2D BorderTexture = Content.GetTexture(TextureNames.BLANK_HEXAGON_BORDER);
             origin = new Vector2(BorderTexture.Width, BorderTexture.Height);
             transform.SetOrigin(origin);

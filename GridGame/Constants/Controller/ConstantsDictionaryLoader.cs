@@ -5,7 +5,6 @@ using GridGame.Constants.Controller.ConstantsEnums;
 using GridGame.Constants.Resources;
 using GridGame.Constants.TechTreeInfo;
 using GridGame.Constants.Treatment;
-using GridGame.Constants.Viruses.Covid;
 using GridGame.Tiles.Buildings.BuildingClasses;
 using GridGame.Tiles.Terrain.TerrainClasses;
 using Microsoft.Xna.Framework;
@@ -181,8 +180,6 @@ namespace GridGame.Constants.Controller {
                 [ConstGameInt.BankScienceCost] = TechCost.BANK_COST,
                 [ConstGameInt.FactoryScienceCost] = TechCost.FACTORY_COST,
 
-                [ConstGameInt.VirusSpreadRange] = CovidStats.SPREAD_RANGE,
-
                 [ConstGameInt.MapWidth] = GameConstants.MAP_WIDTH,
                 [ConstGameInt.MapHeight] = GameConstants.MAP_HEIGHT,
             };
@@ -200,18 +197,6 @@ namespace GridGame.Constants.Controller {
                 [ConstGameFloat.HydratedStrength] = HealthEffectStats.HYDRATED_WATER_STRENGTH,
                 [ConstGameFloat.HungryStrength] = HealthEffectStats.HUNGRY_STRENGTH,
                 [ConstGameFloat.RestReduceHungerStrength] = HealthEffectStats.REST_REDUCE_HUNGER_STRENGTH,
-
-                [ConstGameFloat.MinStrength] = CovidStats.MIN_STRENGTH,
-                [ConstGameFloat.StrengthRange] = CovidStats.STRENGTH_RANGE,
-
-                [ConstGameFloat.VirusBaseDuration] = CovidStats.VIRUS_BASE_DURATION,
-                [ConstGameFloat.VirusPersistChance] = CovidStats.VIRUS_CHANCE_TO_SURVIVE,
-                [ConstGameFloat.VirusPersistMultiplier] = CovidStats.VIRUS_SURVIVE_MULTIPLIER,
-                [ConstGameFloat.VirusSpreadChance] = CovidStats.SPREAD_CHANCE,
-                [ConstGameFloat.VirusTimeBeforeSpread] = CovidStats.TIME_TO_SPREAD,
-                [ConstGameFloat.VirusTimeBeforeOutbreak] = CovidStats.TIME_BEFORE_OUTBREAK,
-                [ConstGameFloat.VirusAsymptomaticTime] = CovidStats.ASYMPTOMATIC_TIME,
-                [ConstGameFloat.VirusMortalityRate] = CovidStats.MORTALITY_RATE,
             };
         }
 

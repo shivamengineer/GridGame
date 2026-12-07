@@ -4,7 +4,6 @@ using GridGame.Constants.Controller;
 using GridGame.Constants.Resources;
 using GridGame.Hexagons;
 using GridGame.Units.UnitComponents;
-using GridGame.Virus.BaseVirus;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SharpDX.Direct3D9;
@@ -25,8 +24,7 @@ namespace GridGame.Units.UnitClasses {
             unitColor = new UnitColor(Constants);
             transform = new Transform(pos, Constants);
             movement = new Movement(hexagonMap, transform, Constants);
-            virusController = new VirusController();
-            builder = new Builder(hexagonMap, transform, virusController, Constants);
+            builder = new Builder(hexagonMap, transform, Constants);
         }
 
         public override void Update(GameTime gameTime) {
@@ -35,7 +33,6 @@ namespace GridGame.Units.UnitClasses {
             } else {
                 builder.WorkAtBuilding(gameTime);
             }
-            virusController.Update(gameTime);
         }
 
         public override void Draw(SpriteBatch spriteBatch, HexagonMath hexMath) {
@@ -62,22 +59,11 @@ namespace GridGame.Units.UnitClasses {
 
         private void DrawCitizen(SpriteBatch spriteBatch) {
             DrawCitizenBase(spriteBatch);
-            DrawInfectedBar(spriteBatch);
         }
 
         private void DrawCitizenBase(SpriteBatch spriteBatch) {
             if(transform.active) spriteBatch.Draw(texture, transform.destRect, unitColor.Active);
             else spriteBatch.Draw(texture, transform.destRect, unitColor.Inactive);
-        }
-
-        private void DrawInfectedBar(SpriteBatch spriteBatch) {
-            if(!virusController.viruses.ContainsKey(VirusNames.Coronavirus)) return;
-            if(virusController.virusesImmune.Contains(VirusNames.Coronavirus)) return;
-            if(virusController.viruses[VirusNames.Coronavirus].AttackCitizen.IsAsymptomatic()) {
-                spriteBatch.Draw(texture, transform.infectedDestRect, unitColor.Asymptomatic); //shows if citizen is sick but asymptomatic
-                return;
-            }
-            spriteBatch.Draw(texture, transform.infectedDestRect, unitColor.Infected);
         }
 
     }

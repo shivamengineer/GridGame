@@ -3,7 +3,6 @@ using GridGame.Constants.Controller;
 using GridGame.Constants.Controller.ConstantsEnums;
 using GridGame.Constants.Resources;
 using GridGame.Hexagons;
-using GridGame.Virus.BaseVirus;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -17,7 +16,6 @@ namespace GridGame.Units.UnitComponents {
 
         private HexagonMap hexagonMap;
         private Transform transform;
-        private VirusController virusController;
 
         private float TimeElapsed = 0f;
 
@@ -26,10 +24,9 @@ namespace GridGame.Units.UnitComponents {
         private Dictionary<ConstGameInt, int> GameInts;
         private Dictionary<ConstGameFloat, float> GameFloats;
 
-        public Builder(HexagonMap hexagonMap, Transform transform, VirusController virusController, ConstantsController Constants) {
+        public Builder(HexagonMap hexagonMap, Transform transform, ConstantsController Constants) {
             this.hexagonMap = hexagonMap;
             this.transform = transform;
-            this.virusController = virusController;
             GameInts = Constants.GetGameInts();
             GameFloats = Constants.GetGameFloats();
         }
@@ -63,10 +60,6 @@ namespace GridGame.Units.UnitComponents {
 
         private void BuildBuilding() {
             int production = productivity * GameInts[ConstGameInt.CitizenBaseProductivity];
-            if(!virusController.virusesImmune.Contains(VirusNames.Coronavirus) && virusController.viruses.ContainsKey(VirusNames.Coronavirus)) {
-                IVirus virus = virusController.viruses[VirusNames.Coronavirus];
-                production = (int)virus.AttackCitizen.GetProductivity(production);
-            }
             hexagonMap.ConstructBuilding(transform.Coords, production * GameInts[ConstGameInt.CitizenBaseProductivity]);
         }
 

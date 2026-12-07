@@ -13,7 +13,6 @@ using GridGame.Tiles.Buildings.BuildingClasses;
 using GridGame.Tiles.Terrain;
 using GridGame.Tiles.Terrain.TerrainClasses;
 using GridGame.Units.UnitClasses;
-using GridGame.Virus.VirusControllers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -33,7 +32,6 @@ namespace GridGame.Hexagons {
         public CitizenManager citizenManager;
         public DisplayManager displayManager;
         private FoodManager foodManager;
-        private CitizenVirusController virusController;
 
         private Dictionary<BuildingType, IBuilding> BuildingDictionary;
         private Tile UnknownTile;
@@ -55,7 +53,6 @@ namespace GridGame.Hexagons {
             playerData = new PlayerData(displayManager.resourceManager.playerResources, hexMap, Constants);
             UnknownTile = UnknownTileGetter.GetTile(content, Constants);
             foodManager = new FoodManager(this, Constants);
-            virusController = new CitizenVirusController(citizenManager, Constants);
 
             hexMap.HexMath.FocusCamera();
         }
@@ -135,7 +132,6 @@ namespace GridGame.Hexagons {
             }
             foodManager.Update(gameTime);
             playerData.UpdateProduction(gameTime, displayManager);
-            virusController.Update(gameTime);
         }
 
         public void Draw(SpriteBatch spriteBatch) {
