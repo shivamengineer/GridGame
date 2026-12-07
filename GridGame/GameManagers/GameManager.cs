@@ -72,26 +72,26 @@ namespace GridGame.GameManagers {
                 foreach(var Controller in DebugControllers) {
                     Controller.Value.Update(gameTime);
                 }
-            } else if(!paused) {
+            } else /*if(!paused)*/ {
                 foreach(var Controller in MainControllers) {
                     Controller.Value.Update(gameTime);
                 }
-            } else {
+            } /*else {
                 foreach(var Controller in PausedControllers) {
                     Controller.Value.Update(gameTime);
                 }
-            }
+            }*/
         }
 
         public void Draw(SpriteBatch spriteBatch) {
             if(debug) {
                 displayManager.DrawConstInterface(spriteBatch);
-            } else if(!paused) {
+            } else /*(!paused)*/ {
                 hexagonMap.Draw(spriteBatch);
-                displayManager.Draw(spriteBatch);
-            } else {
-                displayManager.DrawTechTree(spriteBatch);
-            }
+                //displayManager.Draw(spriteBatch);
+            } /*else {
+                //displayManager.DrawTechTree(spriteBatch);
+            }*/
         }
 
     }
