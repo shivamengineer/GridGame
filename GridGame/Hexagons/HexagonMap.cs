@@ -31,7 +31,7 @@ namespace GridGame.Hexagons {
         public PlayerData playerData;
         public CitizenManager citizenManager;
         public DisplayManager displayManager;
-        private FoodManager foodManager;
+        //private FoodManager foodManager;
 
         private Dictionary<BuildingType, IBuilding> BuildingDictionary;
         private Tile UnknownTile;
@@ -52,7 +52,7 @@ namespace GridGame.Hexagons {
             hexMap.SetCitizens(citizenManager);
             playerData = new PlayerData(displayManager.resourceManager.playerResources, hexMap, Constants);
             UnknownTile = UnknownTileGetter.GetTile(content, Constants);
-            foodManager = new FoodManager(this, Constants);
+            //foodManager = new FoodManager(this, Constants);
 
             hexMap.HexMath.FocusCamera();
         }
@@ -68,23 +68,25 @@ namespace GridGame.Hexagons {
         }
 
         public bool CanBuild(BuildingType buildingType, (int, int) pos) {
-            if(!hexMap.DiscoveredTiles.Contains(pos)) return false; //Can't build on undiscovered tile
+            return false;
+            /*if(!hexMap.DiscoveredTiles.Contains(pos)) return false; //Can't build on undiscovered tile
             if(playerData.buildingManager.HasBuilding(pos)) return false; //Can't build on another building
             if(hexMap.Tiles[pos].GetTerrainType() == TerrainType.Ocean) return false; //Can't build on ocean tile
             if(hexMap.Tiles[pos].GetTerrainType() == TerrainType.Land_River) return false; //Can't build on river tile
             if(buildingType == BuildingType.CityCenter &&
                 !hexMap.HasAdjacent(pos, TerrainType.Land_River)) return false; //Must build city adjacent to a river tile
 
-            return true;
+            return true;*/
         }
 
         private bool CanBuildAny((int, int) pos) {
-            if(!hexMap.DiscoveredTiles.Contains(pos)) return false; //Can't build on undiscovered tile
+            return false;
+            /*if(!hexMap.DiscoveredTiles.Contains(pos)) return false; //Can't build on undiscovered tile
             if(playerData.buildingManager.HasBuilding(pos)) return false; //Can't build on another building
             if(hexMap.Tiles[pos].GetTerrainType() == TerrainType.Ocean) return false; //Can't build on ocean tile
             if(hexMap.Tiles[pos].GetTerrainType() == TerrainType.Land_River) return false; //Can't build on river tile
 
-            return true;
+            return true;*/
         }
 
         public void SetHover((int, int) pos) {
@@ -106,10 +108,10 @@ namespace GridGame.Hexagons {
         }
 
         public void AddCitizen() {
-            if(playerData.buildingManager.CityBuilt == false) return;
+            /*if(playerData.buildingManager.CityBuilt == false) return;
             if(citizenManager.HasOtherCitizenAtPos(playerData.buildingManager.city)) return;
 
-            citizenManager.AddCitizen(playerData.buildingManager.city);
+            citizenManager.AddCitizen(playerData.buildingManager.city);*/
         }
 
         public void WorkTile((int, int) Coords) {
@@ -130,7 +132,7 @@ namespace GridGame.Hexagons {
             while(citizenManager.ToRemoveCitizens.Count > 0) {
                 citizenManager.KillCitizen(citizenManager.ToRemoveCitizens.Pop());
             }
-            foodManager.Update(gameTime);
+            //foodManager.Update(gameTime);
             playerData.UpdateProduction(gameTime, displayManager);
         }
 
