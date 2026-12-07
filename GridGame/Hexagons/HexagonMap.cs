@@ -58,13 +58,14 @@ namespace GridGame.Hexagons {
         }
 
         public bool BuildBuilding(BuildingType buildingType, (int, int) pos) {
-            if(!CanBuild(buildingType, pos)) return false;
+            return false;
+            /*if(!CanBuild(buildingType, pos)) return false;
             if(!playerData.AddBuilding(buildingType, pos)) return false; //Not enough gold
 
             hexMap.Tiles[pos].SetBuilding(NewBuilding.GetNewBuilding(BuildingDictionary, buildingType, content));
             hexMap.Tiles[pos].SetMap(this);
 
-            return true;
+            return true;*/
         }
 
         public bool CanBuild(BuildingType buildingType, (int, int) pos) {
