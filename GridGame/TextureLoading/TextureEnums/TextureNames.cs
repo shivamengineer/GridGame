@@ -12,6 +12,7 @@ namespace GridGame.TextureLoading.TextureEnums {
         BLANK_HEXAGON_BORDER,
         INFECTED_HEXAGON_BACKGROUND,
         BLANK_CIRCLE,
+        BLANK_CIRCLE_BORDER,
         RIVER_1,
         RIVER_2,
         RIVER_3,

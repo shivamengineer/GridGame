@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 namespace GridGame.Units {
     public interface IUnit {
 
+        public (int, int) GetCoords();
         public void SetTexture(ContentLoader Content);
 
         public void SetActive(bool active);

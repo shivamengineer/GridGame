@@ -15,5 +15,8 @@ namespace GridGame.Constants {
         public static readonly int INFECTED_WIDTH = 30;
         public static readonly int INFECTED_HEIGHT = 5;
 
+        public static readonly int ATTACK_RECT_WIDTH = 20;
+        public static readonly int ATTACK_RECT_HEIGHT = 20;
+
     }
 }

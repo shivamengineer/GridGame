@@ -1,4 +1,9 @@
-﻿using Microsoft.Xna.Framework;
+﻿using GridGame.Constants.Controller;
+using GridGame.Constants.Controller.ConstantsEnums;
+using GridGame.TextureLoading;
+using GridGame.TextureLoading.TextureEnums;
+using GridGame.Units;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -10,23 +15,44 @@ using System.Threading.Tasks;
 namespace GridGame.Hexagons.AttackLogic {
     public abstract class AbstractAttack : IAttack {
 
-        public (int, int) Pos { get; protected set; }
-        public FacingDirection Direction { get; protected set; }
-        public Dictionary<(int, int), float> TargetTilesTiming { get; protected set; }
-        public float cooldown { get; protected set; }
-        public Dictionary<(int, int), float> IncomingAttacks { get; protected set; }
+        public IUnit Player;
+        public FacingDirection Direction;
+        public Dictionary<(int, int), float> TargetTilesTiming;
+        public float cooldown;
+        public Dictionary<(int, int), float> IncomingAttacks;
+
+        public ConstantsController Constants;
+        private Dictionary<ConstUserInterface, int> UIInts;
+        public Rectangle attackRect;
+        public Vector2 Origin;
+
+        public Texture2D texture;
 
         public void Initialize() {
             TargetTilesTiming = new Dictionary<(int, int), float>();
             IncomingAttacks = new Dictionary<(int, int), float>();
         }
 
+        public void SetTexture(ContentLoader Content) {
+            texture = Content.GetTexture(TextureNames.BLANK_CIRCLE);
+            Texture2D BorderTexture = Content.GetTexture(TextureNames.BLANK_CIRCLE_BORDER);
+            Origin = new Vector2(BorderTexture.Width, BorderTexture.Height);
+        }
+
+        public void SetContent(ConstantsController Constants) {
+            this.Constants = Constants;
+            UIInts = Constants.GetUIInts();
+            attackRect = new Rectangle(0, 0, UIInts[ConstUserInterface.AttackRectWidth], UIInts[ConstUserInterface.AttackRectHeight]);
+        }
+
         public void BeginAttack() {
             if(IncomingAttacks.Count > 0) return;
             SetTargets();
+            (int, int) Pos = Player.GetCoords();
             foreach(var Attack in TargetTilesTiming) {
                 Debug.WriteLine("ATTACKING " + Attack.Key + " IN " + Attack.Value + "S");
-                IncomingAttacks.Add(Attack.Key, Attack.Value);
+                (int, int) Target = (Attack.Key.Item1 + Pos.Item1, Attack.Key.Item2 + Pos.Item2);
+                IncomingAttacks.Add(Target, Attack.Value);
             }
         }
 
@@ -71,8 +97,13 @@ namespace GridGame.Hexagons.AttackLogic {
             }
         }
 
-        public void Draw(SpriteBatch spriteBatch) {
-            //
+        public void Draw(SpriteBatch spriteBatch, HexagonMath hexMath) {
+            foreach(var Attack in IncomingAttacks) {
+                Vector2 position = hexMath.HexToPixel(Attack.Key);
+                float scale = 1f;
+                Rectangle destRect = GetAttackRect(position, hexMath, scale);
+                spriteBatch.Draw(texture, destRect, Color.Red);
+            }
         }
 
         public abstract void Attack((int, int) Target);
@@ -83,6 +114,21 @@ namespace GridGame.Hexagons.AttackLogic {
         public abstract void SetTargetsDown();
         public abstract void SetTargetsDownLeft();
         public abstract void SetTargetsUpLeft();
+
+        private Rectangle GetAttackRect(Vector2 pos, HexagonMath hexMath, float attackScale) {
+            float scale = hexMath.GetScale();
+
+            int width = (int)(UIInts[ConstUserInterface.AttackRectWidth] * scale * attackScale);
+            int height = (int)(UIInts[ConstUserInterface.AttackRectHeight] * scale * attackScale);
+
+            float centerX = ((Origin.X * scale) / 2f) - (attackRect.Width / 2);
+            float centerY = ((Origin.Y * scale) / 2f) - (attackRect.Height / 2);
+
+            int x = (int)(pos.X + centerX);
+            int y = (int)(pos.Y + centerY);
+
+            return new Rectangle(x, y, width, height);
+        }
 
     }
 }

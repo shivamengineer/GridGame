@@ -36,5 +36,8 @@ namespace GridGame.Constants.Controller.ConstantsEnums {
 
         CitizenWidth,
         CitizenHeight,
+
+        AttackRectWidth,
+        AttackRectHeight,
     }
 }

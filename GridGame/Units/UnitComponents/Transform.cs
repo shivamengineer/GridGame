@@ -45,11 +45,11 @@ namespace GridGame.Units.UnitComponents {
         public void SetDestRectDimensions(Vector2 pos, HexagonMath hexMath) {
             float scale = hexMath.GetScale();
 
-            destRect.Width = (int)(UnitInfo.UNIT_WIDTH * scale);
-            destRect.Height = (int)(UnitInfo.UNIT_HEIGHT * scale);
+            destRect.Width = (int)(UIInts[ConstUserInterface.CitizenWidth] * scale);
+            destRect.Height = (int)(UIInts[ConstUserInterface.CitizenHeight] * scale);
 
-            infectedDestRect.Width = (int)(UnitInfo.INFECTED_WIDTH * scale);
-            infectedDestRect.Height = (int)(UnitInfo.INFECTED_HEIGHT * scale);
+            infectedDestRect.Width = (int)(UIInts[ConstUserInterface.CitizenInfectedBarWidth] * scale);
+            infectedDestRect.Height = (int)(UIInts[ConstUserInterface.CitizenInfectedBarHeight] * scale);
 
             float centerX = ((origin.X * scale) / 2f) - (destRect.Width / 2);
             float centerY = ((origin.Y * scale) / 2f) - (destRect.Height / 2);

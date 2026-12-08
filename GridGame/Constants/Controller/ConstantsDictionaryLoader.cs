@@ -234,6 +234,9 @@ namespace GridGame.Constants.Controller {
 
                 [ConstUserInterface.CitizenWidth] = UnitInfo.UNIT_WIDTH,
                 [ConstUserInterface.CitizenHeight] = UnitInfo.UNIT_HEIGHT,
+
+                [ConstUserInterface.AttackRectWidth] = UnitInfo.ATTACK_RECT_WIDTH,
+                [ConstUserInterface.AttackRectHeight] = UnitInfo.ATTACK_RECT_HEIGHT,
             };
         }
 

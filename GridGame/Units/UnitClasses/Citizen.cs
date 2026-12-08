@@ -27,7 +27,7 @@ namespace GridGame.Units.UnitClasses {
             movement = new Movement(hexagonMap, transform, Constants);
             builder = new Builder(hexagonMap, transform, Constants);
 
-            attack = new AttackLine(4, 10, 3f);
+            attack = new AttackLine(4, 10, 3f, Constants, this);
         }
 
         public override void Attack() {
@@ -46,6 +46,8 @@ namespace GridGame.Units.UnitClasses {
         public override void Draw(SpriteBatch spriteBatch, HexagonMath hexMath) {
             if(transform.moving) DrawMoving(spriteBatch, hexMath);
             else DrawStationary(spriteBatch, hexMath);
+
+            attack.Draw(spriteBatch, hexMath);
         }
 
         private void DrawMoving(SpriteBatch spriteBatch, HexagonMath hexMath) {

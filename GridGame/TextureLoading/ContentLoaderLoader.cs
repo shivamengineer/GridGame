@@ -18,6 +18,7 @@ namespace GridGame.TextureLoading {
             contentLoader.AddTexture(TextureNames.BLANK_HEXAGON_BORDER, "hexagon_white_border");
             contentLoader.AddTexture(TextureNames.INFECTED_HEXAGON_BACKGROUND, "hexagon_infected");
             contentLoader.AddTexture(TextureNames.BLANK_CIRCLE, "circle_white");
+            contentLoader.AddTexture(TextureNames.BLANK_CIRCLE_BORDER, "circle_white_border");
             LoadRiverContent(contentLoader);
         }
 

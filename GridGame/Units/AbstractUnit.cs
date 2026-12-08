@@ -31,11 +31,16 @@ namespace GridGame.Units {
         public Vector2 origin;
         public HexagonMap hexagonMap;
 
+        public (int, int) GetCoords() {
+            return transform.Coords;
+        }
+
         public void SetTexture(ContentLoader Content) {
             texture = Content.GetTexture(TextureNames.BLANK_RECTANGLE);
             Texture2D BorderTexture = Content.GetTexture(TextureNames.BLANK_HEXAGON_BORDER);
             origin = new Vector2(BorderTexture.Width, BorderTexture.Height);
             transform.SetOrigin(origin);
+            attack.SetTexture(Content);
         }
 
         public void SetActive(bool active) {
