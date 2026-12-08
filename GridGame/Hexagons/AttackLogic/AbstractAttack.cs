@@ -20,8 +20,35 @@ namespace GridGame.Hexagons.AttackLogic {
         }
 
         public void BeginAttack() {
+            SetTargets();
             foreach(var Attack in TargetTilesTiming) {
                 IncomingAttacks.Add(Attack.Key, Attack.Value);
+            }
+        }
+
+        public void SetTargets() {
+            TargetTilesTiming.Clear();
+            switch(Direction) {
+                case FacingDirection.UP:
+                    SetTargetsUp();
+                    break;
+                case FacingDirection.UP_RIGHT:
+                    SetTargetsUpRight();
+                    break;
+                case FacingDirection.DOWN_RIGHT:
+                    SetTargetsDownRight();
+                    break;
+                case FacingDirection.DOWN:
+                    SetTargetsDown();
+                    break;
+                case FacingDirection.DOWN_LEFT:
+                    SetTargetsDownLeft();
+                    break;
+                case FacingDirection.UP_LEFT:
+                    SetTargetsUpLeft();
+                    break;
+                default:
+                    break;
             }
         }
 
@@ -39,6 +66,13 @@ namespace GridGame.Hexagons.AttackLogic {
         }
 
         public abstract void Attack((int, int) Target);
+
+        public abstract void SetTargetsUp();
+        public abstract void SetTargetsUpRight();
+        public abstract void SetTargetsDownRight();
+        public abstract void SetTargetsDown();
+        public abstract void SetTargetsDownLeft();
+        public abstract void SetTargetsUpLeft();
 
     }
 }
