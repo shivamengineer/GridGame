@@ -20,6 +20,7 @@ namespace GridGame.Hexagons.AttackLogic {
         public Dictionary<(int, int), float> TargetTilesTiming;
         public float cooldown;
         public Dictionary<(int, int), float> IncomingAttacks;
+        public Dictionary<(int, int), float> IncomingAttackTotalTime;
 
         public ConstantsController Constants;
         private Dictionary<ConstUserInterface, int> UIInts;
@@ -31,6 +32,7 @@ namespace GridGame.Hexagons.AttackLogic {
         public void Initialize() {
             TargetTilesTiming = new Dictionary<(int, int), float>();
             IncomingAttacks = new Dictionary<(int, int), float>();
+            IncomingAttackTotalTime = new Dictionary<(int, int), float>();
         }
 
         public void SetTexture(ContentLoader Content) {
@@ -50,9 +52,9 @@ namespace GridGame.Hexagons.AttackLogic {
             SetTargets();
             (int, int) Pos = Player.GetCoords();
             foreach(var Attack in TargetTilesTiming) {
-                Debug.WriteLine("ATTACKING " + Attack.Key + " IN " + Attack.Value + "S");
                 (int, int) Target = (Attack.Key.Item1 + Pos.Item1, Attack.Key.Item2 + Pos.Item2);
                 IncomingAttacks.Add(Target, Attack.Value);
+                IncomingAttackTotalTime.Add(Target, Attack.Value);
             }
         }
 
@@ -91,16 +93,18 @@ namespace GridGame.Hexagons.AttackLogic {
             }
             while(FinishedAttackTiles.Count > 0) {
                 (int, int) tile = FinishedAttackTiles.Pop();
-                Debug.WriteLine("HITTING TILE " + tile.ToString());
                 Attack(tile);
                 IncomingAttacks.Remove(tile);
+                IncomingAttackTotalTime.Remove(tile);
             }
         }
 
         public void Draw(SpriteBatch spriteBatch, HexagonMath hexMath) {
             foreach(var Attack in IncomingAttacks) {
                 Vector2 position = hexMath.HexToPixel(Attack.Key);
-                float scale = 1f;
+                float time = IncomingAttackTotalTime[Attack.Key];
+
+                float scale = (time - Attack.Value) / time;
                 Rectangle destRect = GetAttackRect(position, hexMath, scale);
                 spriteBatch.Draw(texture, destRect, Color.Red);
             }
