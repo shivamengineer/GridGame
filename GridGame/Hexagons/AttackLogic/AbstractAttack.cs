@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,8 +22,10 @@ namespace GridGame.Hexagons.AttackLogic {
         }
 
         public void BeginAttack() {
+            if(IncomingAttacks.Count > 0) return;
             SetTargets();
             foreach(var Attack in TargetTilesTiming) {
+                Debug.WriteLine("ATTACKING " + Attack.Key + " IN " + Attack.Value + "S");
                 IncomingAttacks.Add(Attack.Key, Attack.Value);
             }
         }
@@ -54,15 +58,21 @@ namespace GridGame.Hexagons.AttackLogic {
 
         public void Update(GameTime gameTime) {
             float timeElapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            List<(int, int)> FinishedAttackTiles = new List<(int, int)>();
+            Stack<(int, int)> FinishedAttackTiles = new Stack<(int, int)>();
             foreach(var tile in IncomingAttacks.Keys) {
                 IncomingAttacks[tile] -= timeElapsed;
-                if(IncomingAttacks[tile] <= 0) FinishedAttackTiles.Add(tile);
+                if(IncomingAttacks[tile] <= 0) FinishedAttackTiles.Push(tile);
             }
-            foreach(var tile in FinishedAttackTiles) {
+            while(FinishedAttackTiles.Count > 0) {
+                (int, int) tile = FinishedAttackTiles.Pop();
+                Debug.WriteLine("HITTING TILE " + tile.ToString());
                 Attack(tile);
-                FinishedAttackTiles.Remove(tile);
+                IncomingAttacks.Remove(tile);
             }
+        }
+
+        public void Draw(SpriteBatch spriteBatch) {
+            //
         }
 
         public abstract void Attack((int, int) Target);

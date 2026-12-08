@@ -1,4 +1,5 @@
-﻿using GridGame.Commands.CameraCommands;
+﻿using GridGame.Commands.AttackCommands;
+using GridGame.Commands.CameraCommands;
 using GridGame.Commands.DebugCommands;
 using GridGame.Commands.OptionsCommands;
 using GridGame.Commands.PlayerMovementCommands;
@@ -43,6 +44,8 @@ namespace GridGame.Controllers.KeyboardClasses {
             keyboardController.AddHeldBinding(Keys.O, new ZoomOutCommand(hexagonMap));
 
             keyboardController.AddOnPressBinding(Keys.Space, new CenterCameraCommand(hexagonMap));
+
+            keyboardController.AddOnPressBinding(Keys.G, new AttackCommand(hexagonMap));
         }
 
         public static void InitializeMenuBindings(KeyboardController keyboardController, GameManager gameManager) {

@@ -2,6 +2,7 @@
 using GridGame.Constants.Resources;
 using GridGame.GameManagers;
 using GridGame.Hexagons;
+using GridGame.Hexagons.AttackLogic;
 using GridGame.TextureLoading;
 using GridGame.TextureLoading.TextureEnums;
 using GridGame.Tiles.Terrain;
@@ -25,6 +26,8 @@ namespace GridGame.Units {
         public Movement movement;
         public Builder builder;
 
+        public IAttack attack;
+
         public Vector2 origin;
         public HexagonMap hexagonMap;
 
@@ -38,6 +41,8 @@ namespace GridGame.Units {
         public void SetActive(bool active) {
             transform.active = active;
         }
+
+        public abstract void Attack();
 
         public abstract void Update(GameTime gameTime);
 

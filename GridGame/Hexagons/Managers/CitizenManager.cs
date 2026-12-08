@@ -106,6 +106,10 @@ namespace GridGame.Hexagons.Managers {
             return pos != CurrentPos && CitizenMap.ContainsKey(pos);
         }
 
+        public void Attack() {
+            CurrentPlayer.Attack();
+        }
+
         public void UpdatePos() {
             CitizenMap[CurrentPlayer.transform.Coords] = CurrentPlayer;
             CitizenMap.Remove(CurrentPos);

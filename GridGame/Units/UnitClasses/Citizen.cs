@@ -3,6 +3,7 @@ using GridGame.Constants.Colors;
 using GridGame.Constants.Controller;
 using GridGame.Constants.Resources;
 using GridGame.Hexagons;
+using GridGame.Hexagons.AttackLogic;
 using GridGame.Units.UnitComponents;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -25,6 +26,12 @@ namespace GridGame.Units.UnitClasses {
             transform = new Transform(pos, Constants);
             movement = new Movement(hexagonMap, transform, Constants);
             builder = new Builder(hexagonMap, transform, Constants);
+
+            attack = new AttackLine(4, 10, 3f);
+        }
+
+        public override void Attack() {
+            attack.BeginAttack();
         }
 
         public override void Update(GameTime gameTime) {
@@ -33,6 +40,7 @@ namespace GridGame.Units.UnitClasses {
             } else {
                 builder.WorkAtBuilding(gameTime);
             }
+            attack.Update(gameTime);
         }
 
         public override void Draw(SpriteBatch spriteBatch, HexagonMath hexMath) {

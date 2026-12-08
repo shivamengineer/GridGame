@@ -15,6 +15,8 @@ namespace GridGame.Units {
 
         public void SetActive(bool active);
 
+        public void Attack();
+
         public void Update(GameTime gameTime);
 
         public void Draw(SpriteBatch spriteBatch, HexagonMath hexMath);
