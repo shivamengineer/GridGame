@@ -11,6 +11,7 @@ namespace GridGame.Hexagons.AttackLogic {
     public interface IAttack {
 
         public void SetTexture(ContentLoader Content);
+        public void SetFacingDirection(FacingDirection direction);
         public void BeginAttack();
         public void Update(GameTime gameTime);
         public void Draw(SpriteBatch spriteBatch, HexagonMath hexMath);

@@ -1,4 +1,5 @@
 ﻿using GridGame.Hexagons;
+using GridGame.Hexagons.AttackLogic;
 using GridGame.TextureLoading;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

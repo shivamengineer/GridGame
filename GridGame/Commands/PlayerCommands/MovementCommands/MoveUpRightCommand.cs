@@ -5,18 +5,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GridGame.Commands.PlayerMovementCommands {
-    public class AddCitizenCommand : ICommand {
+namespace GridGame.Commands.PlayerCommands.MovementCommands {
+    public class MoveUpRightCommand : ICommand {
 
         private HexagonMap hexagonMap;
 
-        public AddCitizenCommand(HexagonMap hexagonMap) {
+        public MoveUpRightCommand(HexagonMap hexagonMap) {
             this.hexagonMap = hexagonMap;
         }
 
         public void Execute() {
-            hexagonMap.AddCitizen();
+            hexagonMap.citizenManager.CurrentPlayer.movement.MoveUpRight();
         }
-
     }
 }

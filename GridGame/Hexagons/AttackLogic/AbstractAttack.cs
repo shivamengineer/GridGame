@@ -41,6 +41,10 @@ namespace GridGame.Hexagons.AttackLogic {
             Origin = new Vector2(BorderTexture.Width, BorderTexture.Height);
         }
 
+        public void SetFacingDirection(FacingDirection direction) {
+            Direction = direction;
+        }
+
         public void SetContent(ConstantsController Constants) {
             this.Constants = Constants;
             UIInts = Constants.GetUIInts();

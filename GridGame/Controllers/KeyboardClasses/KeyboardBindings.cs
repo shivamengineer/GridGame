@@ -2,7 +2,7 @@
 using GridGame.Commands.CameraCommands;
 using GridGame.Commands.DebugCommands;
 using GridGame.Commands.OptionsCommands;
-using GridGame.Commands.PlayerMovementCommands;
+using GridGame.Commands.PlayerCommands.MovementCommands;
 using GridGame.Commands.TechTreeCommands;
 using GridGame.Constants.Controller;
 using GridGame.Constants.Controller.ConstantsClasses;
@@ -30,10 +30,17 @@ namespace GridGame.Controllers.KeyboardClasses {
             keyboardController.AddOnPressBinding(Keys.S, new MoveDownCommand(hexagonMap));
             keyboardController.AddOnPressBinding(Keys.D, new MoveDownRightCommand(hexagonMap));
 
-            keyboardController.AddOnPressBinding(Keys.K, new SwitchPlayerRightCommand(hexagonMap));
+            keyboardController.AddOnPressBinding(Keys.Y, new FaceUpLeftCommand(hexagonMap));
+            keyboardController.AddOnPressBinding(Keys.U, new FaceUpCommand(hexagonMap));
+            keyboardController.AddOnPressBinding(Keys.I, new FaceUpRightCommand(hexagonMap));
+            keyboardController.AddOnPressBinding(Keys.H, new FaceDownLeftCommand(hexagonMap));
+            keyboardController.AddOnPressBinding(Keys.J, new FaceDownCommand(hexagonMap));
+            keyboardController.AddOnPressBinding(Keys.K, new FaceDownRightCommand(hexagonMap));
+
+            /*keyboardController.AddOnPressBinding(Keys.K, new SwitchPlayerRightCommand(hexagonMap));
             keyboardController.AddOnPressBinding(Keys.J, new SwitchPlayerLeftCommand(hexagonMap));
 
-            keyboardController.AddOnPressBinding(Keys.T, new AddCitizenCommand(hexagonMap));
+            keyboardController.AddOnPressBinding(Keys.T, new AddCitizenCommand(hexagonMap));*/
 
             keyboardController.AddHeldBinding(Keys.Left, new MoveCameraLeftCommand(hexagonMap));
             keyboardController.AddHeldBinding(Keys.Right, new MoveCameraRightCommand(hexagonMap));
